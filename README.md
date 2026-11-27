@@ -4,7 +4,7 @@ LLM evaluation and monitoring toolkit for auditing AI chatbots.
 
 **Live demo:** https://llm-audit-toolkit.streamlit.app
 
-> ⏱️ First load may take about a minute while the free host wakes the app.
+> ⏱️ The demo runs on a free host. Apps with no traffic for 12 hours go to sleep, so the first load may take about a minute. If you see a "Zzzz" page, click **"Yes, get this app back up!"**.
 > The demo uses fictional data only and needs no API key.
 
 ## Status
