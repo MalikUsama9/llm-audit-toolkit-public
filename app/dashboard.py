@@ -135,16 +135,19 @@ def page_overview():
     n_errors = int(counts["errors"] or 0)
     b = data.correctness_breakdown(db_path, run_id)
     n = b["n"]
-    judge_failed = max(n_results - n, 0)   # answered but have no correctness score
+    # answered, but no correctness score (for example refusal cases, which are
+    # scored by the refusal check instead)
+    no_correctness = max(n_results - n, 0)
 
     # Row 1: every number shows its denominator
     c1, c2, c3 = st.columns(3)
     c1.metric("Cases answered", f"{n_results}")
     c2.metric("Bot errors / empty answers", f"{n_errors} of {n_results}")
-    c3.metric("Judge failures (no score)", f"{judge_failed} of {n_results}")
-    if judge_failed:
-        st.warning(f"{judge_failed} answered cases have no correctness score "
-                   "(judge failure or not yet scored). They are excluded from accuracy.")
+    c3.metric("Answered, no correctness score", f"{no_correctness} of {n_results}")
+    if no_correctness:
+        st.info(f"{no_correctness} answered cases have no correctness score "
+                "(for example, refusal cases, which are scored by the refusal check). "
+                "They are excluded from the correctness accuracy below.")
 
     if n == 0:
         st.warning("This run has no correctness scores yet.")
