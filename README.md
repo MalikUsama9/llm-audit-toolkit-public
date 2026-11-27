@@ -2,6 +2,11 @@
 
 LLM evaluation and monitoring toolkit for auditing AI chatbots.
 
+**Live demo:** https://llm-audit-toolkit.streamlit.app
+
+> ⏱️ First load may take about a minute while the free host wakes the app.
+> The demo uses fictional data only and needs no API key.
+
 ## Status
 Work in progress. Built day by day.
 
@@ -10,14 +15,14 @@ Work in progress. Built day by day.
 - [x] Day 3: targets and runner
 - [x] Day 4: LLM judge and core evaluators (deterministic checks, rubrics)
 - [x] Day 5: judge calibration (human agreement, kappa, position and verbosity bias tests), retrieval evaluators, midpoint checkpoint
-- [ ] Day 6: regression comparison and cost/latency
-- [ ] Day 7: dashboard
-- [ ] Day 8: PDF audit report
-- [ ] Day 9: case study, fixes, re-audit
-- [ ] Day 10: packaging and demo
+- [x] Day 6: regression comparison and cost/latency
+- [x] Day 7: dashboard
+- [x] Day 8: PDF audit report
+- [x] Day 9: case study, fixes, re-audit
+- [ ] Day 10: packaging and demo (live demo deployed; sample report, screenshots, video and final README in progress)
 
 ## Schedule check
-Schedule check: on track. No cuts made. Judge calibration complete.
+On track. No cuts made. Judge calibration complete.
 
 ## Setup
 1. `python -m venv .venv` and activate it
