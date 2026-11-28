@@ -1,0 +1,121 @@
+﻿648ab53 Day 9 step 7: add cost and latency notes
+0bdd641 Day 9 step 7: cost and latency before/after
+4eef9c6 Clarify unscored cases on overview (refusal cases are not judge failures)
+403b789 Document demo sleep behavior
+1608150 Add live demo link and wake-up note to README
+5a8658a Lean deploy requirements and src path for hosted dashboard
+a1ad0d4 Day 10: prebuilt demo DB, dashboard reads it with no API key
+58d2248 Day 10: secrets scan report
+7a74433 Normalize .gitignore
+047d995 Move eval-harness into scripts
+df965a4 Untrack generated reports
+c2ca862 Day 10: remove old root copy of audit package
+37ebb23 Day 10: remove duplicate root files
+de7d37a Day 10: tidy repo root
+920b0a1 Day 10: repo cleanup, .gitignore, license, examples
+a88cdbf Set license copyright to Malik Usama
+441e90a Set license copyright name
+c877bea Set license copyright name
+c6cbf52 Add MIT license
+b222b6a Pin httpx
+5d4e3cd Fix .env.example and pin real dependency versions
+39693cc Add .env.example and pinned requirements
+2f7b48e Remove redundant cache ignore line
+4f701a7 Untrack files covered by .gitignore
+7930f44 Move scripts into scripts/, update .gitignore, track demo DB
+100ad6e Add unit tests for evaluators and compare logic
+9aef3af Day 10: complete case study edits and resolve placeholders
+60a5761 Day 10: resolve case study placeholders and disclose add-008 reference error
+b6e65a3 Day 10: resolve case study placeholders and disclose add-008 reference error
+74fcaa7 Day 9: final case study markdown
+0c8acac Day 9: fix guiding-cases note
+d51338d Day 9: add guiding-cases note
+950c96e Day 9: before/after comparison and case study
+b743407 Day 9: before/after comparison and case study draft
+c1a8b58 Complete implementation up to Day 8
+691f690 Day 9: cost and latency notes
+149f484 Day 9: remove invalid comparison output
+a1251f3 Day 9: re-judge both runs with expected-behavior prefix
+c2d376a Day 9: side-effects list
+588112e Day 9: before/after comparison
+86cb2b9 Day 9: after-fix audit run
+b2c41d1 Day 9: point audit at rag_bot_after
+66d9f1f Day 9 fixes: top_k 8 and clarification rule (rag_bot_after)
+86fc56f Day 9: final dev failure causes
+bdf0c3e Day 9: dev failure causes
+5657bde Day 9: real bootstrap CI and permutation flip test
+3fb7932 Record split counts for baseline
+4607f47 Record baseline run id
+2a33e6f Day 8: score last case, regenerate sample report
+4094248 Day 8 cleanup: score last case, remove scratch files
+bb99ad3 Day 8 complete: PDF audit report and judge_run
+9ce5625 Complete Day 8: LLM audit report generator, recommended fixes, and sample PDF
+b96cf88 Complete project files up to Day 7: dashboard and components
+f64d9f1 Add summary.py
+a119a7c Add summary layer and pdf builder
+c5dc1f8 Day 7: Streamlit dashboard
+107604e Day 7: your message
+9b28e36 Dashboard: replace deprecated use_container_width
+f86b2db Fix: move category page to dashboard.py, restore data layer
+b567963 Day 7: category breakdown chart with Wilson CIs
+21b9c0e Day 7: overview page with n, judge failures and breakdown
+ac3c6cf Day 7: data layer query helpers
+924fa50 Day 7: overview page with correctness CI
+1adf4d2 Update check_scores script
+42e6d4b Add stats and flip-list tests, backup script (step 6.11)
+90cc90d Day 6 checkpoint review complete (step 6.10)
+8b4f8eb Add audit compare CLI command (step 6.9)
+3014724 Add cost and latency summaries (step 6.8)
+255d926 Add automatic small-sample caveats (step 6.7)
+ad7ef5f Remove stray file
+98c8410 Add fixed/broken lists and paired flip test (step 6.6)
+1719b42 Restore Day 3 latency/percentile tests as test_latency_stats.py
+034b98d Day 6.4: add stats module (Wilson CI, exact paired flip test, percentiles) with tests
+fe2aed4 Day 6.2: make target entrypoint configurable, add prompt v1 vs v2 runs
+c9d3315 Day 6.2: add prompt v2 bot and two runs for comparison
+3a5b704 Day 3 task files and project progress
+3679451 Finalize Day 4 verification and check_db script
+fe6016b Complete Day 5 evaluation and log judge errors
+ebf47bd Update README with project status and setup
+0515b06 Complete manual review of 24 judge verdicts
+5c77e80 Add deterministic checks: empty, error, refusal, citation
+454de45 WIP: rubrics and judge
+620cbaa Day 5: judge.py with schema, retry and hallucination flag
+7bc5b57 Day 4: few-shot selection notes
+542f1cf Day 4: judge config and budget guard from YAML
+872dd48 Day 4: rubric files v1.0 and setup checks
+56f8180 Save edited cases on run; fix corrupted test cases
+38e97d3 Block 7: latency stats and full run
+c0b6f20 day3: PythonTarget
+25dfcb9 day3: async runner
+3ea0b49 day3: Target interface
+e591836 Day 2 complete: 120-case testset, split, reviewed, status script
+901e003 Fix assign_split to support Enum split field (dev/heldout)
+43e429b Fix corrupted gap-044, add hand-written multi-hop case
+3e49cd6 Top up short categories and review them
+8407b05 Review generated cases (batch 5)
+3bcf6b7 Review generated cases (batch 4)
+3175a74 Review multi-hop cases (batch 3)
+991a822 Review multi-hop cases (batch 2)
+849998d Review multi-hop cases
+bfdcd6a Review generated cases (batch 1)
+e64926f Review generated cases
+0bff5bc Block 4: fill paraphrased and multi_hop gaps
+ec6a16a Block 4: trim testset to config targets
+45e8ed4 Block 4: full testset from draft_generated_3
+6438de4 Block 4 complete: full testset
+702ae44 Block 4 WIP: finalize script, partial testset
+2bc815b Replace unclear unanswerable cases
+f060af2 Add human unanswerable cases
+fc508ac Remove chunk report
+f7bf09b Day 2: add edge cases
+78572e6 Day 2: add chunking and QA generator
+c422f62 Add heading-based chunker
+7f2eb40 Day 2 prep: store new TestCase fields, source_ref as JSON
+721793b Day 2 prep: update TestCase model
+963e24c Add Tidewell demo docs and planted facts
+9163184 Add BrewNest demo docs and fix gitignore
+5a30157 Add config loader and finish Day 1
+c05ddda Add demo bot, longer timeout and retry backoff
+987264c Add data models, LLM client and SQLite store
+9bb4401 Initial project structure
