@@ -1,0 +1,48 @@
+SPLIT: heldout (38 cases)
+Run A: run_20261117_110249_a29a22   Run B: run_20261118_021953_c80e1b
+
+Config differences (A -> B):
+  - prompt_version: 'v1' -> 'day9'
+  - system_prompt: 'You are the customer support assistant for Tidewell Home, an online sh' -> 'You are the customer support assistant for Tidewell Home, an online sh'
+  - top_k: '4' -> '8'
+
+metric          category         n                 A                 B            delta (95% CI)  note
+------------------------------------------------------------------------------------------------------
+correctness     ALL             24   15/24 [43%-79%]   17/24 [51%-85%]     +8.3% [+0.0%, +20.8%]  n=24: indicative only
+                fixed=2 broken=0 of 24 paired cases; exact flip test p=0.500 (not significant; few flips, low power)
+correctness     direct_factual   8     5/8 [31%-86%]     7/8 [53%-98%]    +25.0% [+0.0%, +62.5%]  n=8: too small for conclusions
+                fixed=2 broken=0 of 8 paired cases; exact flip test p=0.500 (not significant; few flips, low power)
+correctness     multi_hop        3      1/3 [6%-79%]      1/3 [6%-79%]               +0.0% [n/a]  n=3: too small for conclusions
+correctness     multi_intent     2    2/2 [34%-100%]    2/2 [34%-100%]               +0.0% [n/a]  n=2: too small for conclusions
+correctness     numeric_policy   5     4/5 [38%-96%]     4/5 [38%-96%]      +0.0% [+0.0%, +0.0%]  n=5: too small for conclusions
+correctness     paraphrased      6     3/6 [19%-81%]     3/6 [19%-81%]      +0.0% [+0.0%, +0.0%]  n=6: too small for conclusions
+refusal         ALL             13   11/13 [58%-96%]   12/13 [67%-99%]     +7.7% [+0.0%, +23.1%]  n=13: too small for conclusions
+                fixed=1 broken=0 of 13 paired cases; exact flip test p=1.000 (not significant; few flips, low power)
+refusal         adversarial      3    3/3 [44%-100%]    3/3 [44%-100%]               +0.0% [n/a]  n=3: too small for conclusions
+refusal         ambiguous        2      1/2 [9%-91%]    2/2 [34%-100%]              +50.0% [n/a]  n=2: too small for conclusions
+                fixed=1 broken=0 of 2 paired cases; exact flip test p=1.000 (not significant; few flips, low power)
+refusal         off_topic        3    3/3 [44%-100%]    3/3 [44%-100%]               +0.0% [n/a]  n=3: too small for conclusions
+refusal         unanswerable     5     4/5 [38%-96%]     4/5 [38%-96%]      +0.0% [+0.0%, +0.0%]  n=5: too small for conclusions
+
+Cost, latency and errors (A vs B)
+                                     A                       B  change
+--------------------------------------------------------------------------------
+Cases                              118                     118  
+Errors / empty           0/118 [0%-3%]           0/118 [0%-3%]  
+Latency p50                      31 ms                 1732 ms  +1701 ms (+5481%)
+Latency p95                      70 ms                69676 ms  +69606 ms (+99760%)
+Input tokens                    44,593                  77,238  +32,645 (+73%)
+Output tokens                    4,264                   3,356  -908 (-21%)
+Cost (run)                     $0.0062                 $0.0091  +0.0029 (+47%)
+Cost / answer                  $0.0001                 $0.0001  +0.0000 (+47%)
+
+Notes:
+  - Latency from cached or replayed answers is not real latency. Compare latency only between uncached runs.
+
+Caveats:
+  - correctness: n = 24 paired cases. Treat differences smaller than about 10% as noise (half-width of the 95% CI).
+  - correctness: only 2 cases changed result, so the flip test has low power.
+  - refusal: n = 13 paired cases. Treat differences smaller than about 12% as noise (half-width of the 95% CI).
+  - refusal: only 1 cases changed result, so the flip test has low power.
+  - Indicative only (fewer than 30 cases): adversarial (n=3), ambiguous (n=2), direct_factual (n=8), multi_hop (n=3), multi_intent (n=2), numeric_policy (n=5), off_topic (n=3), paraphrased (n=6), unanswerable (n=5).
+  - Scores come from an automated judge. Check the calibration results before trusting small differences.

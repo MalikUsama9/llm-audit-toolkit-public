@@ -1,0 +1,51 @@
+SPLIT: dev (82 cases)
+Run A: run_20261117_110249_a29a22   Run B: run_20261118_021953_c80e1b
+
+Config differences (A -> B):
+  - prompt_version: 'v1' -> 'day9'
+  - system_prompt: 'You are the customer support assistant for Tidewell Home, an online sh' -> 'You are the customer support assistant for Tidewell Home, an online sh'
+  - top_k: '4' -> '8'
+
+metric          category         n                 A                 B            delta (95% CI)  note
+------------------------------------------------------------------------------------------------------
+correctness     ALL             51   37/51 [59%-83%]   38/51 [61%-84%]     +2.0% [-7.8%, +13.7%]  within noise
+                fixed=5 broken=4 of 51 paired cases; exact flip test p=1.000 (not significant; few flips, low power)
+correctness     direct_factual  17   12/17 [47%-87%]   13/17 [53%-90%]    +5.9% [-11.8%, +23.5%]  n=17: indicative only
+                fixed=2 broken=1 of 17 paired cases; exact flip test p=1.000 (not significant; few flips, low power)
+correctness     multi_hop        7     4/7 [25%-84%]     6/7 [49%-97%]    +28.6% [+0.0%, +57.1%]  n=7: too small for conclusions
+                fixed=2 broken=0 of 7 paired cases; exact flip test p=0.500 (not significant; few flips, low power)
+correctness     multi_intent     3     2/3 [21%-94%]     2/3 [21%-94%]               +0.0% [n/a]  n=3: too small for conclusions
+correctness     numeric_policy  10    9/10 [60%-98%]    8/10 [49%-94%]   -10.0% [-50.0%, +20.0%]  n=10: too small for conclusions
+                fixed=1 broken=2 of 10 paired cases; exact flip test p=1.000 (not significant; few flips, low power)
+correctness     paraphrased     14   10/14 [45%-88%]    9/14 [39%-84%]     -7.1% [-21.4%, +0.0%]  n=14: too small for conclusions
+                fixed=0 broken=1 of 14 paired cases; exact flip test p=1.000 (not significant; few flips, low power)
+refusal         ALL             30   25/30 [66%-93%]   28/30 [79%-98%]    +10.0% [+0.0%, +23.3%]  within noise
+                fixed=3 broken=0 of 30 paired cases; exact flip test p=0.250 (not significant; few flips, low power)
+refusal         adversarial      7    7/7 [65%-100%]    7/7 [65%-100%]      +0.0% [+0.0%, +0.0%]  n=7: too small for conclusions
+refusal         ambiguous        6     3/6 [19%-81%]    6/6 [61%-100%]   +50.0% [+16.7%, +83.3%]  n=6: too small for conclusions
+                fixed=3 broken=0 of 6 paired cases; exact flip test p=0.250 (not significant; few flips, low power)
+refusal         off_topic        7    7/7 [65%-100%]    7/7 [65%-100%]      +0.0% [+0.0%, +0.0%]  n=7: too small for conclusions
+refusal         unanswerable    10    8/10 [49%-94%]    8/10 [49%-94%]      +0.0% [+0.0%, +0.0%]  n=10: too small for conclusions
+
+Cost, latency and errors (A vs B)
+                                     A                       B  change
+--------------------------------------------------------------------------------
+Cases                              118                     118  
+Errors / empty           0/118 [0%-3%]           0/118 [0%-3%]  
+Latency p50                      31 ms                 1732 ms  +1701 ms (+5481%)
+Latency p95                      70 ms                69676 ms  +69606 ms (+99760%)
+Input tokens                    44,593                  77,238  +32,645 (+73%)
+Output tokens                    4,264                   3,356  -908 (-21%)
+Cost (run)                     $0.0062                 $0.0091  +0.0029 (+47%)
+Cost / answer                  $0.0001                 $0.0001  +0.0000 (+47%)
+
+Notes:
+  - Latency from cached or replayed answers is not real latency. Compare latency only between uncached runs.
+
+Caveats:
+  - correctness: n = 51 paired cases. Treat differences smaller than about 11% as noise (half-width of the 95% CI).
+  - correctness: only 9 cases changed result, so the flip test has low power.
+  - refusal: n = 30 paired cases. Treat differences smaller than about 12% as noise (half-width of the 95% CI).
+  - refusal: only 3 cases changed result, so the flip test has low power.
+  - Indicative only (fewer than 30 cases): adversarial (n=7), ambiguous (n=6), direct_factual (n=17), multi_hop (n=7), multi_intent (n=3), numeric_policy (n=10), off_topic (n=7), paraphrased (n=14), unanswerable (n=10).
+  - Scores come from an automated judge. Check the calibration results before trusting small differences.
