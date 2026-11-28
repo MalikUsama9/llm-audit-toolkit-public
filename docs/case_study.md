@@ -4,7 +4,7 @@
 
 ## The finding
 
-Two changes to my bot, a one-line prompt rule for ambiguous questions and retrieving 8 chunks instead of 4, raised the share of passed cases from 74.6% to 80.5% on 118 test cases (88 to 95 passed). On the held-out split the pass rate went from 70.3% to 78.4%, which is 3 more cases out of 37. The gain is within noise. The paired correctness comparison across all 75 correctness cases is +4.0% with a 95% interval of −4.0% to +13.3% (exact flip test p=0.549), and 3 cases out of 37 is too few to say anything firm on the held-out split alone. The clearest improvement is on ambiguous questions (4/8 to 8/8, with 4 fixed and 0 broken), but that is only 8 cases, and 3 of the 4 fixed cases are ones I used to design the rule. The changes also broke 4 previously correct answers (listed in section 4) and increased input tokens by 73%.
+Two changes to my bot, a one-line prompt rule for ambiguous questions and retrieving 8 chunks instead of 4, raised the share of passed cases from 74.6% to 80.5% on 118 test cases (88 to 95 passed). On the held-out split the pass rate went from 70.3% to 78.4%, which is 3 more cases out of 37 (3 fixed, 0 broken). The gain is within noise. The paired correctness comparison across all 75 correctness cases is +4.0% with a 95% interval of −4.0% to +13.3% (exact flip test p=0.549), and 3 cases out of 37 is too few to say anything firm on the held-out split alone. The clearest improvement is on ambiguous questions (4/8 to 8/8, with 4 fixed and 0 broken), but that is only 8 cases, and 3 of the 4 fixed cases are ones I used to design the rule. The changes also broke 4 previously correct answers (listed in section 4) and increased input tokens by 73%.
 
 ## 1. Setup
 
@@ -58,7 +58,16 @@ After run: run_20261118_021953_c80e1b (all 118 judged, 0 errors).
 | All (n=118) | 88 passed (74.6%, CI 66.0% to 81.6%) | 95 passed (80.5%, CI 72.4% to 86.6%) |
 | Failed (all) | 20 | 13 |
 
-The held-out intervals overlap heavily, which is consistent with noise. That is not a formal paired test. [TODO: add the paired comparison and flip test for the held-out cases only, and for the dev cases only, from the `audit compare --details` output.]
+The held-out intervals overlap heavily, which is consistent with noise. The paired comparison by split is below. The intervals in this table come from a separate bootstrap script, so they can differ slightly from the toolkit's all-cases intervals further down.
+
+| Split | Metric | n | Before | After | Change | 95% CI | Fixed / broken | Flip test p |
+|---|---|---|---|---|---|---|---|---|
+| Held-out | correctness | 24 | 15/24 | 17/24 | +8.3% | 0.0% to +20.8% | 2 / 0 | 0.500 |
+| Held-out | refusal/clarify | 13 | 11/13 | 12/13 | +7.7% | 0.0% to +23.1% | 1 / 0 | 1.000 |
+| Dev | correctness | 51 | 37/51 | 38/51 | +2.0% | −9.8% to +13.7% | 5 / 4 | 1.000 |
+| Dev | refusal/clarify | 30 | 25/30 | 28/30 | +10.0% | 0.0% to +23.3% | 3 / 0 | 0.250 |
+
+On held-out, 3 cases were fixed and none broke, but with only 24 and 13 cases per metric, neither result is distinguishable from noise. All 4 correctness regressions are in the dev set.
 
 The dev gain is partly in-sample, because I used dev cases to choose the fixes. The held-out split is the fairer test, and it is also the smallest.
 
@@ -106,7 +115,7 @@ No refusal/clarification cases got worse.
 ## 5. What didn't work
 
 - **The overall correctness gain is within noise.** 7 cases fixed and 4 broken is not enough to call it an improvement on correctness.
-- **The clarification rule over-triggers.** For human-04 it asked a question when the answer was available, and human-02 ("do i have to pay to ship a return back") also gets a clarifying question in the after run instead of the $6.50 return-label answer. Paraphrased (13/20 to 12/20) and numeric_policy (13/15 to 12/15) each lost a case, but I did not confirm that the rule caused those drops, and the numbers are small.
+- **The clarification rule can over-trigger.** For human-04 it asked a question when the answer was available. Paraphrased (13/20 to 12/20) and numeric_policy (13/15 to 12/15) each lost a case, but I did not confirm that the rule caused those drops, and the numbers are small.
 - **Larger top_k may add unsupported detail.** gen-096 and gen-068 added extra claims after retrieval went from 4 to 8 chunks. This is a hypothesis; I did not test top_k separately.
 - **top_k did not fix most of the cases that motivated it.** Of the five cases that guided the change, only gap-028 is in the fixed list, and gen-105 still fails. The other three do not appear among the fixed cases.
 - **Persistent failures.** gen-001, gen-105 and gap-041 fail in both runs. The bot says it lacks information (or answers wrongly) although the documents contain the answer, so more chunks did not fix the underlying retrieval or grounding problem.
