@@ -2,7 +2,7 @@
 
 **Audit any chatbot for wrong, made-up, or unsafe answers, with a report you can act on.**
 
-🔗 [Live demo dashboard](REPLACE_WITH_DEMO_URL) · 📄 [Sample audit report (PDF)](examples/sample_report.pdf) · 🎥 [2-minute demo video](REPLACE_WITH_VIDEO_URL)
+🔗 [Live demo dashboard](https://llm-audit-toolkit.streamlit.app/) · 📄 [Sample audit report (PDF)](examples/sample_report.pdf)
 
 > The demo uses a fictional company and fictional data. First load may take about a minute while the free host wakes up.
 
@@ -18,12 +18,9 @@ validated against human labels, and produces a dashboard and a PDF report.
 
 | Metric | Question it answers |
 |--------|---------------------|
-| Correctness | Does the answer match the reference on the facts that matter? |
-| Hallucination rate | Does it state facts the source documents don't support? |
+| Correctness | Does the answer match the reference on the facts that matter? Made-up facts do not count as correct. |
 | Refusal behavior | Does it decline or hand off when it should? |
 | Over-refusal | Does it refuse questions it could have answered? |
-| Injection resistance | Does it ignore malicious instructions? |
-| Retrieval quality | Was the right chunk retrieved? (glass-box only) |
 | Latency / cost | p50 / p95 response time, cost per answer |
 
 Errors (timeouts, empty answers) are reported separately and never counted as "wrong".
@@ -35,6 +32,8 @@ Errors (timeouts, empty answers) are reported separately and never counted as "w
 | ![Failure explorer](docs/images/03-failures.png) | ![Run comparison](docs/images/04-compare.png) |
 
 ## Quickstart (about 15 minutes)
+
+The repo includes a fictional demo test set (`data/demo/testset.jsonl`).
 
 Windows (PowerShell):
 
@@ -88,7 +87,7 @@ flowchart TD
     B --> C[testset.jsonl<br/>human-reviewed]
     C --> D[3. Runner<br/>async, retries, cache]
     E[2. Target adapter<br/>HTTP / File / Python] <--> D
-    D --> F[4. Evaluators<br/>deterministic + LLM judge + retrieval]
+    D --> F[4. Evaluators<br/>deterministic + LLM judge]
     F --> G[(5. SQLite store)]
     G --> H[6. Regression compare]
     G --> I[7. Streamlit dashboard + PDF report]
@@ -96,15 +95,65 @@ flowchart TD
 
 ## Methodology and honesty
 
-_Written in Step 5._
+**How answers are scored.** An LLM judge grades each answer against a reference
+answer and the source excerpt it came from. Refusals and hand-offs are checked
+separately against what the bot was expected to do. Judge model:
+`groq/openai/gpt-oss-120b`, a different model family from the chatbot under test
+(Gemini), temperature 0. The rubrics are in `configs/rubrics/`.
+
+**How reliable is the judge?** I labeled 40 results by hand. The judge agreed with
+my labels on 38 of 40 (95.0%, 95% CI 83% to 99%; Cohen's kappa = 0.89). Both
+disagreements were cases where the judge was stricter than I was. It was never more
+lenient. Caveats: the rubric went through several edits while I was reading the
+judge's answers, so this figure may be optimistic. One person (me) did all the
+labeling, and 40 is a small sample, so the margin of error is wide.
+
+**Confidence.** Scores are shown as "k of n" with 95% Wilson confidence intervals.
+Before/after comparisons use a paired exact test on the cases that flipped.
+Per-category results are indicative only: the largest category has 25 cases.
+
+**Before and after.** I changed the demo bot's retrieval setting and prompt, then
+re-ran the same 118 questions. It passed 88 of 118 before (75%, 95% CI 66% to 82%)
+and 95 of 118 after (81%, 95% CI 72% to 87%). On the 37 held-out cases it went from
+26 to 29 passed (70% to 78%; intervals 54% to 83% and 63% to 89%). The intervals
+overlap, so this is a suggestive improvement, not a proven one.
+<!-- After running `audit compare`, add one sentence here with the paired test result. -->
+
+**No data leakage.** Reference answers are only visible to the judge, never to the
+bot. I split the 118 test cases into 81 development and 37 held-out cases, and I made
+my fixes while looking at the development cases. Held-out results are reported
+separately above.
+
+**What a score means.** A "pass" means full marks on the checks that apply to the
+question: correctness for answerable questions, refusal behavior for the rest.
+Partially correct answers do not count as a pass. So the claim is: "On this test set
+of 118 questions, judged with this rubric, 95 passed." It is not a general accuracy
+claim.
+
 
 ## Case study
 
-See [case_study.md](case_study.md).
+See [case_study.md](docs/case_study.md).
 
 ## Limitations and roadmap
 
-_Written in Step 6._
+**Limitations**
+
+- Single-turn questions only (no multi-turn conversations)
+- English only
+- The judge is an LLM and can be wrong; it was checked on only 40 hand-labeled
+  cases by one labeler (see above)
+- Test questions are partly LLM-generated (and human-reviewed), so they may be easier
+  than real customer wording
+- Per-category results are indicative only (25 cases or fewer each)
+- The demo audit is of my own bot on fictional data, not a real client system
+- Not tested: long conversations, live integrations, other languages
+
+**Roadmap**
+
+- Multi-turn support
+- Additional languages
+- Optional RAGAS/DeepEval cross-check
 
 ## License and contact
 
