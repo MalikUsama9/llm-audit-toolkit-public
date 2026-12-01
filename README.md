@@ -47,7 +47,9 @@ pip install -e .
 Copy-Item .env.example .env      # then add your API key to .env
 
 audit run --target configs/audit.yaml --testset data/demo/testset.jsonl
-streamlit run app/dashboard.py
+audit check --run RUN_ID         # RUN_ID is printed at the end of "audit run"
+audit report --run RUN_ID        # PDF report, saved in the reports folder
+streamlit run app/dashboard.py   # interactive dashboard
 ```
 
 macOS / Linux:
@@ -60,10 +62,13 @@ pip install -e .
 cp .env.example .env             # then add your API key to .env
 
 audit run --target configs/audit.yaml --testset data/demo/testset.jsonl
-streamlit run app/dashboard.py
+audit check --run RUN_ID         # RUN_ID is printed at the end of "audit run"
+audit report --run RUN_ID        # PDF report, saved in the reports folder
+streamlit run app/dashboard.py   # interactive dashboard
 ```
 
-Run `audit --help` to see every command (evaluate, compare, report).
+To compare a baseline run with a later run: `audit compare RUN_A RUN_B`.
+Run `audit --help` to see all commands.
 
 ## How it audits any chatbot
 
