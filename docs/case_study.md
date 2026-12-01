@@ -139,7 +139,7 @@ These are recommendations, not tested results.
 4. Narrow the clarification rule so it fires only when no product or policy can be identified from the question.
 5. Add an instruction to answer only what was asked and avoid extra claims.
 6. Re-measure latency on uncached runs with a paid API tier, and set cost prices explicitly.
-7. Label more than 24 cases by hand to confirm the judge's agreement.
+7.Label more cases by hand (40 so far) to narrow the judge-agreement interval.
 
 ## Limitations
 
