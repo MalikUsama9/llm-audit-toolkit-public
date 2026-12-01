@@ -117,7 +117,9 @@ re-ran the same 118 questions. It passed 88 of 118 before (75%, 95% CI 66% to 82
 and 95 of 118 after (81%, 95% CI 72% to 87%). On the 37 held-out cases it went from
 26 to 29 passed (70% to 78%; intervals 54% to 83% and 63% to 89%). The intervals
 overlap, so this is a suggestive improvement, not a proven one.
-<!-- After running `audit compare`, add one sentence here with the paired test result. -->
+A paired exact test on the cases that flipped found no significant difference: for
+correctness, 7 cases were fixed and 4 newly broke (p = 0.55); for refusal behavior,
+4 were fixed and none broke (p = 0.125).
 
 **No data leakage.** Reference answers are only visible to the judge, never to the
 bot. I split the 118 test cases into 81 development and 37 held-out cases, and I made
@@ -129,7 +131,6 @@ question: correctness for answerable questions, refusal behavior for the rest.
 Partially correct answers do not count as a pass. So the claim is: "On this test set
 of 118 questions, judged with this rubric, 95 passed." It is not a general accuracy
 claim.
-
 
 ## Case study
 
