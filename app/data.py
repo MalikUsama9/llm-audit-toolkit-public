@@ -13,6 +13,7 @@ def open_ro(db_path):
     p = Path(db_path)
     if not p.is_absolute():
         p = ROOT / p
+    p = p.resolve()
     return sqlite3.connect(p.as_uri() + "?mode=ro", uri=True)
 
 

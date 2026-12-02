@@ -1,0 +1,14 @@
+metric                 before         after    change
+rows                      118           118     +0.0%
+errors                      0             0       n/a
+p50_ms                31.0336       1731.84  +5480.5%
+p95_ms                69.7732       69675.8  +99760.4%
+min_ms                9.8371       666.296  +6673.3%
+under_100ms                 1             0   -100.0%
+avg_in_tok            377.907       654.559    +73.2%
+avg_out_tok           36.1356       28.4407    -21.3%
+cost_per_answer   0.000203711   0.000267469    +31.3%
+total_cost          0.0240379     0.0315614    +31.3%
+
+before: gemini/gemini-3.5-flash-lite top_k 4 prompt v1
+after:  gemini/gemini-3.5-flash-lite top_k 8 prompt day9
