@@ -19,10 +19,14 @@ st.set_page_config(page_title="Chatbot Quality Audit", layout="wide")
 
 # The dashboard opens the fictional demo database by default.
 # To look at your own private database, set the AUDIT_DB environment variable
-# (for example  $env:AUDIT_DB = "data/audit.db"  in PowerShell) or type the
-# path into the "Database path" box in the sidebar.
+# (for example  $env:AUDIT_DB = "data/audit.db"  in PowerShell). To also show the
+# "Database path" box in the sidebar, set AUDIT_ALLOW_CUSTOM_DB = "1".
 ROOT = Path(__file__).resolve().parents[1]  # app\ -> repo root
 DEFAULT_DB = os.environ.get("AUDIT_DB", str(ROOT / "data" / "demo" / "demo.db"))
+
+# Public demo: visitors cannot type their own database path.
+# Locally, set  $env:AUDIT_ALLOW_CUSTOM_DB = "1"  to bring the "Database path" box back.
+ALLOW_CUSTOM_DB = os.environ.get("AUDIT_ALLOW_CUSTOM_DB") == "1"
 
 
 @st.cache_data(ttl=60)
@@ -87,7 +91,10 @@ def load_run_stats(db_path, run_ids):
 
 # ---------- sidebar ----------
 st.sidebar.title("Chatbot Quality Audit")
-db_path = st.sidebar.text_input("Database path", DEFAULT_DB)
+if ALLOW_CUSTOM_DB:
+    db_path = st.sidebar.text_input("Database path", DEFAULT_DB)
+else:
+    db_path = DEFAULT_DB
 if "demo" in db_path.replace("\\", "/").lower():
     st.sidebar.caption("Demo database: fictional data only.")
 
