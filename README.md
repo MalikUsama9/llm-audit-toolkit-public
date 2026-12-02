@@ -4,7 +4,11 @@
 
 🔗 [Live demo dashboard](https://llm-audit-toolkit.streamlit.app/) · 📄 [Sample audit report (PDF)](examples/sample_report.pdf)
 
-> The demo uses a fictional company and fictional data. First load may take about a minute while the free host wakes up.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-brightgreen)](https://llm-audit-toolkit.streamlit.app)
+
+> **Demo uses fictional data only.** First load may take about a minute if the app has been idle.
+
+> The demo uses a fictional company and fictional data (`demo/demo_results.db` and `examples/sample_report.pdf`, no API keys required). On Streamlit Community Cloud, apps without traffic for 12 hours go to sleep and wake when a visitor clicks the wake button; shared resources are documented at approximately 0.078–2 CPU cores, 690 MB–2.7 GB RAM, and up to 50 GB storage (subject to change).
 
 ![Dashboard overview](docs/images/01-overview.png)
 
@@ -38,8 +42,8 @@ The repo includes a fictional demo test set (`data/demo/testset.jsonl`).
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/MalikUsama9/llm-audit-toolkit.git
-cd llm-audit-toolkit
+git clone https://github.com/MalikUsama9/llm-audit-toolkit-public.git
+cd llm-audit-toolkit-public
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e .
@@ -54,8 +58,8 @@ streamlit run app/dashboard.py   # interactive dashboard
 macOS / Linux:
 
 ```bash
-git clone https://github.com/MalikUsama9/llm-audit-toolkit.git
-cd llm-audit-toolkit
+git clone https://github.com/MalikUsama9/llm-audit-toolkit-public.git
+cd llm-audit-toolkit-public
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
 cp .env.example .env             # then add your API key to .env
