@@ -22,7 +22,8 @@ st.set_page_config(page_title="Chatbot Quality Audit", layout="wide")
 # (for example  $env:AUDIT_DB = "data/audit.db"  in PowerShell). To also show the
 # "Database path" box in the sidebar, set AUDIT_ALLOW_CUSTOM_DB = "1".
 ROOT = Path(__file__).resolve().parents[1]  # app\ -> repo root
-DEFAULT_DB = os.environ.get("AUDIT_DB", str(ROOT / "data" / "demo" / "demo.db"))
+DEFAULT_DB = os.environ.get("AUDIT_DB", str(ROOT / "demo" / "demo_results.db"))
+PDF_PATH = ROOT / "examples" / "sample_report.pdf"
 
 # Public demo: visitors cannot type their own database path.
 # Locally, set  $env:AUDIT_ALLOW_CUSTOM_DB = "1"  to bring the "Database path" box back.
@@ -97,18 +98,15 @@ else:
     db_path = DEFAULT_DB
 if "demo" in db_path.replace("\\", "/").lower():
     st.sidebar.caption("Demo database: fictional data only.")
+    st.info("Demo mode: fictional data only. Run/judge steps are disabled.")
 
 # Opening a missing path would silently create an empty database file, which
 # then fails with "no such table". Check first and explain what to do.
 if not os.path.exists(db_path) or os.path.getsize(db_path) == 0:
     st.sidebar.error(f"No database found at {db_path}.")
     st.error(
-        f"The database file **{db_path}** does not exist or is empty. "
-        "Build the demo database first:\n\n"
-        "`python scripts/make_demo_db.py list --source data/audit.db`\n\n"
-        "then\n\n"
-        "`python scripts/make_demo_db.py build --source data/audit.db "
-        "--out data/demo/demo.db --runs RUN_ID_1 RUN_ID_2`")
+        f"The demo database was not found at **{db_path}**. "
+        "Make sure `demo/demo_results.db` is included in the repository.")
     st.stop()
 
 show_unscored = st.sidebar.checkbox("Show unscored runs", value=False)
@@ -132,6 +130,18 @@ page = st.sidebar.radio(
      "Run comparison", "Cost and latency"],
 )
 
+
+# Serve the committed sample report. Nothing is generated here, so the cloud
+# deployment does not need WeasyPrint.
+if PDF_PATH.exists():
+    st.sidebar.download_button(
+        "Download sample audit report (PDF)",
+        data=PDF_PATH.read_bytes(),
+        file_name="sample_audit_report.pdf",
+        mime="application/pdf",
+    )
+else:
+    st.sidebar.caption("Sample report PDF not found.")
 
 # ---------- pages ----------
 def page_overview():
