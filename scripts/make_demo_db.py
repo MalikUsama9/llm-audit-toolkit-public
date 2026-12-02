@@ -10,17 +10,19 @@ Step 1: see what is in your database
 
 Step 2: build the demo database from the fictional runs
     python scripts/build_demo_db.py build --source data/audit.db \
-        --out data/demo/demo.db --runs RUN_ID_1 RUN_ID_2 \
+        --out demo/demo_results.db --runs RUN_ID_1 RUN_ID_2 \
         --forbid "Client Name" "other private word"
 
 Step 3: re-check any database at any time
-    python scripts/build_demo_db.py scan --db data/demo/demo.db --forbid "Client Name"
+    python scripts/build_demo_db.py scan --db demo/demo_results.db --forbid "Client Name"
 """
 import argparse
 import re
 import sqlite3
 import sys
 from pathlib import Path
+
+DEFAULT_OUT = "demo/demo_results.db"
 
 # Reserved example domains (never real people) are allowed in the demo.
 SAFE_EMAIL_SUFFIXES = (".example", "example.com", "example.org", "example.net")
@@ -29,7 +31,12 @@ PATTERNS = {
     "windows user path": re.compile(r"[A-Za-z]:\\+Users\\+", re.I),
     "unix home path": re.compile(r"(?:/home/|/Users/)[\w.-]+"),
     "clients folder": re.compile(r"data[/\\]+clients", re.I),
-    "API key": re.compile(r"sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}"),
+    "API key": re.compile(
+        r"sk-[A-Za-z0-9_-]{16,}"          # OpenAI / Anthropic style
+        r"|AIza[0-9A-Za-z_-]{20,}"        # Google / Gemini
+        r"|gsk_[0-9A-Za-z]{20,}"          # Groq
+        r"|Bearer\s+[0-9A-Za-z._-]{20,}"  # auth headers
+    ),
 }
 EMAIL = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
 
@@ -84,7 +91,8 @@ def cmd_list(args):
             print(f"    config: {config}")
     print(
         "\nPick the runs that use ONLY fictional demo documents, then run:\n"
-        "    python scripts/build_demo_db.py <baseline_run_id> <after_run_id>"
+        f"    python scripts/build_demo_db.py build --source {args.source} "
+        f"--out {DEFAULT_OUT} --runs <baseline_run_id> <after_run_id>"
     )
 
 
@@ -203,6 +211,7 @@ def cmd_build(args):
     scored = check.execute("SELECT COUNT(DISTINCT run_id) FROM scores").fetchone()[0]
     check.close()
     print(f"\n  scored runs in the demo database: {scored}")
+    print(f"  file size: {out_path.stat().st_size / 1024 / 1024:.2f} MB")
     if skipped:
         print("  tables NOT copied (no run_id, so they could hold other data): "
               + ", ".join(skipped))
@@ -213,7 +222,7 @@ def cmd_build(args):
     if hits:
         print("\nThe file was created, but do NOT publish it until these are fixed.")
         sys.exit(1)
-    print("\nNext: open the dashboard and check that it loads data/demo/demo.db cleanly.")
+    print(f"\nNext: open the dashboard and check that it loads {args.out} cleanly.")
 
 
 def main():
@@ -227,14 +236,14 @@ def main():
 
     b = sub.add_parser("build", help="copy chosen runs into a new demo database")
     b.add_argument("--source", default="data/audit.db")
-    b.add_argument("--out", default="data/demo/demo.db")
+    b.add_argument("--out", default=DEFAULT_OUT)
     b.add_argument("--runs", nargs="+", required=True)
     b.add_argument("--forbid", nargs="*", default=[],
                    help="words that must not appear (client names etc.)")
     b.set_defaults(func=cmd_build)
 
     c = sub.add_parser("scan", help="privacy-scan an existing database")
-    c.add_argument("--db", default="data/demo/demo.db")
+    c.add_argument("--db", default=DEFAULT_OUT)
     c.add_argument("--forbid", nargs="*", default=[])
     c.set_defaults(func=cmd_scan)
 
