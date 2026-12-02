@@ -33,3 +33,5 @@ out/
 
 # Generated reports
 reports/
+
+!data/demo/demo.db
