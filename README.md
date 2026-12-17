@@ -6,6 +6,10 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Open-brightgreen)](https://llm-audit-toolkit.streamlit.app)
 
+## Demo video (2 min)
+
+[▶ Watch the demo on YouTube](YOUR_VIDEO_LINK)
+
 > **Demo uses fictional data only.** First load may take about a minute if the app has been idle.
 
 > The demo uses a fictional company and fictional data (`demo/demo_results.db` and `examples/sample_report.pdf`, no API keys required). On Streamlit Community Cloud, apps without traffic for 12 hours go to sleep and wake when a visitor clicks the wake button; shared resources are documented at approximately 0.078–2 CPU cores, 690 MB–2.7 GB RAM, and up to 50 GB storage (subject to change).
