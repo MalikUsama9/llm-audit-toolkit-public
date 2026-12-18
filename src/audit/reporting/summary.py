@@ -83,11 +83,16 @@ def _block(items):
 
 
 def _calibration(db):
-    rows = _rows(db, """
-        SELECT h.label AS human, s.value AS jv
-        FROM human_labels h
-        JOIN scores s ON s.run_id = h.run_id AND s.case_id = h.case_id
-                     AND s.metric = 'correctness'""")
+    # A fresh database has no human_labels table until someone runs the
+    # labeling step. That just means "no calibration data", not a crash.
+    try:
+        rows = _rows(db, """
+            SELECT h.label AS human, s.value AS jv
+            FROM human_labels h
+            JOIN scores s ON s.run_id = h.run_id AND s.case_id = h.case_id
+                         AND s.metric = 'correctness'""")
+    except sqlite3.OperationalError:
+        return {}
     if not rows:
         return {}
     human = ["wrong" if r["human"] == "hallucinated" else r["human"] for r in rows]
