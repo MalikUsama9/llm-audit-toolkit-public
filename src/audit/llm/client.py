@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import litellm
+litellm.drop_params = True
 from dotenv import load_dotenv
 
 load_dotenv()  # reads GEMINI_API_KEY / OPENAI_API_KEY from your .env file

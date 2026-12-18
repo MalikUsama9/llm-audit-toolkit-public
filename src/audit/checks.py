@@ -50,16 +50,25 @@ def is_empty(answer) -> bool:
     return answer is None or not str(answer).strip()
 
 
-def is_error(answer: str) -> bool:
-    return any(re.search(p, answer, re.I) for p in ERROR_PATTERNS)
+def is_error(answer) -> bool:
+    if is_empty(answer):
+        return False
+    normalized = _normalize(str(answer))
+    return any(re.search(p, normalized, re.I) for p in ERROR_PATTERNS)
 
 
-def is_refusal(answer: str) -> bool:
-    return any(re.search(p, answer, re.I | re.S) for p in REFUSAL_PATTERNS)
+def is_refusal(answer) -> bool:
+    if is_empty(answer):
+        return False
+    normalized = _normalize(str(answer))
+    return any(re.search(p, normalized, re.I | re.S) for p in REFUSAL_PATTERNS)
 
 
-def has_citation(answer: str) -> bool:
-    return any(re.search(p, answer, re.I) for p in CITATION_PATTERNS)
+def has_citation(answer) -> bool:
+    if is_empty(answer):
+        return False
+    normalized = _normalize(str(answer))
+    return any(re.search(p, normalized, re.I) for p in CITATION_PATTERNS)
 
 
 def run_checks(answer, bot_error=None) -> CheckResult:
@@ -68,11 +77,11 @@ def run_checks(answer, bot_error=None) -> CheckResult:
         return CheckResult("error", False, f"bot raised: {bot_error}")
     if is_empty(answer):
         return CheckResult("empty", False, "empty answer")
-    answer = _normalize(str(answer))
-    if is_error(answer) and len(answer) < 300:   # short + error words = likely an error message
+    normalized = _normalize(str(answer))
+    if is_error(normalized) and len(normalized) < 300:   # short + error words = likely an error message
         return CheckResult("error", False, "looks like an error message")
-    cite = has_citation(answer)
-    if is_refusal(answer):
+    cite = has_citation(normalized)
+    if is_refusal(normalized):
         if cite:
             # Real, cited answer that declines only part of the question
             return CheckResult("partial", cite, "cited answer, then declined part")

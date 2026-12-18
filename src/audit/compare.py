@@ -185,6 +185,8 @@ def _fmt(v, kind):
 def _change(a, b, kind):
     if a is None or b is None:
         return ""
+    if kind not in {"ms", "int", "usd"}:
+        raise ValueError(f"Unsupported metric kind: {kind!r}")
     d = b - a
     pct = f" ({d / a:+.0%})" if a else ""
     return {"ms": f"{d:+.0f} ms", "int": f"{d:+,}", "usd": f"{d:+.4f}"}[kind] + pct
