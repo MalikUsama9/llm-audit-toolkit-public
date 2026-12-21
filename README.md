@@ -77,6 +77,16 @@ streamlit run app/dashboard.py   # interactive dashboard
 To compare a baseline run with a later run: `audit compare RUN_A RUN_B`.
 Run `audit --help` to see all commands.
 
+## Run the tests
+
+The test suite (154 tests) needs pytest, which is not installed with the toolkit.
+With your virtual environment active:
+
+```bash
+pip install pytest
+pytest
+```
+
 ## How it audits any chatbot
 
 | Mode | Use when |
