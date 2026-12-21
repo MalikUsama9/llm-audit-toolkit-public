@@ -8,7 +8,7 @@
 
 ## Demo video (2 min)
 
-[▶ Watch the demo on YouTube](YOUR_VIDEO_LINK)
+[▶ Watch the demo on YouTube]([YOUR_VIDEO_LINK](https://youtu.be/MqkUVLK0wZI?si=YFjY2r-yzJ2yR57F))
 
 > **Demo uses fictional data only.** First load may take about a minute if the app has been idle.
 
