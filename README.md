@@ -83,7 +83,7 @@ The test suite (154 tests) needs pytest, which is not installed with the toolkit
 With your virtual environment active:
 
 ```bash
-pip install pytest
+pip install -e ".[dev]"
 pytest
 ```
 

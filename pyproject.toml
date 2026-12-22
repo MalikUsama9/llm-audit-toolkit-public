@@ -19,7 +19,7 @@ dependencies = [
 dashboard = ["streamlit", "plotly"]
 pdf = ["weasyprint"]
 report = ["jinja2", "weasyprint"]
-dev = ["pytest", "ruff", "jinja2", "weasyprint"]
+dev = ["pytest", "ruff", "jinja2"]
 
 [project.scripts]
 audit = "audit.cli:main"
