@@ -30,5 +30,3 @@ where = ["src"]
 [tool.setuptools.package-data]
 "audit.reporting" = ["templates/*"]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
