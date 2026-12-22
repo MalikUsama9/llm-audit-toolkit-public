@@ -79,7 +79,7 @@ Run `audit --help` to see all commands.
 
 ## Run the tests
 
-The test suite (154 tests) needs pytest, which is not installed with the toolkit.
+The test suite (154 tests) needs pytest, which is included in the dev extra.
 With your virtual environment active:
 
 ```bash
