@@ -10,9 +10,11 @@
 
 [▶ Watch the demo on YouTube](https://youtu.be/MqkUVLK0wZI)
 
-> **Demo uses fictional data only.** First load may take about a minute if the app has been idle.
-
-> The demo uses a fictional company and fictional data (`demo/demo_results.db` and `examples/sample_report.pdf`, no API keys required). On Streamlit Community Cloud, apps without traffic for 12 hours go to sleep and wake when a visitor clicks the wake button; shared resources are documented at approximately 0.078–2 CPU cores, 690 MB–2.7 GB RAM, and up to 50 GB storage (subject to change).
+> **Demo uses fictional data only.** The demo uses a fictional company and fictional
+> data (`demo/demo_results.db` and `examples/sample_report.pdf`), and no API keys are
+> required. First load may take about a minute: on Streamlit Community Cloud, apps
+> with no traffic for 12 hours go to sleep and wake when a visitor clicks the wake
+> button.
 
 ![Dashboard overview](docs/images/01-overview.png)
 
@@ -43,6 +45,12 @@ Errors (timeouts, empty answers) are reported separately and never counted as "w
 
 The repo includes a fictional demo test set (`data/demo/testset.jsonl`).
 
+**Before you run an audit:** the default config (`configs/audit.yaml`) calls Gemini
+(the demo bot and the question generator) and Groq (the judge). Copy `.env.example`
+to `.env` and put real `GEMINI_API_KEY` and `GROQ_API_KEY` values in it. With
+placeholder keys, every case fails with an "API key not valid" error. Add
+`--limit 10` to `audit run` for a quick trial on 10 cases.
+
 Windows (PowerShell):
 
 ```powershell
@@ -50,12 +58,12 @@ git clone https://github.com/MalikUsama9/llm-audit-toolkit-public.git
 cd llm-audit-toolkit-public
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -e .
-Copy-Item .env.example .env      # then add your API key to .env
+pip install -e ".[dashboard]"
+Copy-Item .env.example .env      # then add real GEMINI_API_KEY and GROQ_API_KEY to .env
 
 audit run --target configs/audit.yaml --testset data/demo/testset.jsonl
-audit check --run RUN_ID         # RUN_ID is printed at the end of "audit run"
-audit report --run RUN_ID        # PDF report, saved in the reports folder
+audit check --run RUN_ID         # replace RUN_ID with the ID printed at the end of "audit run"
+audit report --run RUN_ID        # report saved in the reports folder
 streamlit run app/dashboard.py   # interactive dashboard
 ```
 
@@ -65,14 +73,19 @@ macOS / Linux:
 git clone https://github.com/MalikUsama9/llm-audit-toolkit-public.git
 cd llm-audit-toolkit-public
 python -m venv .venv && source .venv/bin/activate
-pip install -e .
-cp .env.example .env             # then add your API key to .env
+pip install -e ".[dashboard]"
+cp .env.example .env             # then add real GEMINI_API_KEY and GROQ_API_KEY to .env
 
 audit run --target configs/audit.yaml --testset data/demo/testset.jsonl
-audit check --run RUN_ID         # RUN_ID is printed at the end of "audit run"
-audit report --run RUN_ID        # PDF report, saved in the reports folder
+audit check --run RUN_ID         # replace RUN_ID with the ID printed at the end of "audit run"
+audit report --run RUN_ID        # report saved in the reports folder
 streamlit run app/dashboard.py   # interactive dashboard
 ```
+
+**PDF reports are optional.** Install the PDF extra with `pip install -e ".[pdf]"`.
+On Windows, PDF generation also needs the GTK libraries. If PDF generation is not
+available, `audit report` saves an HTML report in the `reports` folder instead.
+Open it in a browser and use Print, then Save as PDF.
 
 To compare a baseline run with a later run: `audit compare RUN_A RUN_B`.
 Run `audit --help` to see all commands.
