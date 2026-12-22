@@ -37,3 +37,12 @@ reports/
 !data/demo/demo.db
 
 .venv-test/
+
+backup/
+script.txt
+video_notes.md
+video_script.md
+end_card.html
+demo_commands.txt
+read_aloud.txt
+llm-audit-toolkit-public/
