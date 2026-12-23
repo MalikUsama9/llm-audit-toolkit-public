@@ -163,9 +163,11 @@ Partially correct answers do not count as a pass. So the claim is: "On this test
 of 118 questions, judged with this rubric, 95 passed." It is not a general accuracy
 claim.
 
-## Case study
+## Case study and docs
 
-See [case_study.md](docs/case_study.md).
+- [Case study](docs/case_study.md): the before/after audit of the demo bot
+- [Methodology](docs/methodology.md): metric definitions, how scores are produced, and their limits
+- [Demo video script](docs/demo_script.md): the script for the 2-minute video above
 
 ## Limitations and roadmap
 
