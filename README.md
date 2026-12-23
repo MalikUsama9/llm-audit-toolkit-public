@@ -155,7 +155,8 @@ correctness, 7 cases were fixed and 4 newly broke (p = 0.55); for refusal behavi
 **No data leakage.** Reference answers are only visible to the judge, never to the
 bot. I split the 118 test cases into 81 development and 37 held-out cases, and I made
 my fixes while looking at the development cases. Held-out results are reported
-separately above.
+separately above. One exception: I saw held-out case human-20 (it looked like a
+fabrication) before making fixes. It did not guide any fix, but I am flagging it here.
 
 **What a score means.** A "pass" means full marks on the checks that apply to the
 question: correctness for answerable questions, refusal behavior for the rest.
