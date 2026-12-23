@@ -1,11 +1,12 @@
 ﻿# Secrets
 .env
 
-# Databases (the demo DB is allowed back in below)
+# Databases (the demo databases are allowed back in below)
 *.db
 *.db-wal
 *.db-shm
 backups/
+backup/
 
 # Logs and caches
 judge_log.txt
@@ -17,28 +18,10 @@ __pycache__/
 # Environments
 .venv/
 venv/
-
-# Personal notes
-notes/
-
-# Step 5: the prebuilt demo database MUST be tracked.
-# Change this path to wherever you save it.
-!data/demo/demo.db
-
-# Generated
-*.egg-info/
-*.bak
-out/
-
-
-# Generated reports
-reports/
-
-!data/demo/demo.db
-
 .venv-test/
 
-backup/
+# Personal notes and working files
+notes/
 script.txt
 video_notes.md
 video_script.md
@@ -47,10 +30,17 @@ demo_commands.txt
 read_aloud.txt
 llm-audit-toolkit-public/
 
+# Day-specific helper scripts and scratch output
 scripts/day*_status.py
 scripts/check_day8*
 results/compare_day9.txt
 
-scripts/day*_status.py
-scripts/check_day8*
-results/compare_day9.txt
+# Generated
+*.egg-info/
+*.bak
+out/
+reports/
+
+# The prebuilt demo databases MUST stay tracked
+!data/demo/demo.db
+!demo/demo_results.db
