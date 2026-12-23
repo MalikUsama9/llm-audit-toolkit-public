@@ -46,3 +46,7 @@ end_card.html
 demo_commands.txt
 read_aloud.txt
 llm-audit-toolkit-public/
+
+scripts/day*_status.py
+scripts/check_day8*
+results/compare_day9.txt
